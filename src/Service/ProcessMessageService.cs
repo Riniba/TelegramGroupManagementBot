@@ -879,7 +879,7 @@ public class ProcessMessageService
             {
                 await SendIdCommandAsync(bot, message, rawText);
             }
-            else if (text.StartsWith("/ban"))
+            else if (text.StartsWith("/ban") || text.StartsWith("/sb"))
             {
                 await ExecuteModerationCommandAsync(bot, message, ActionEnum.Ban, "ban", rawText);
             }
@@ -1656,6 +1656,7 @@ public class ProcessMessageService
             .AppendLine("/blackfile <action>  回复文件消息：添加黑名单文件")
             .AppendLine("/blackforward <action>  回复外部回复消息：添加黑名单转发会话")
             .AppendLine("/ban  回复消息或 /ban @用户名/ID：禁止并删除所有消息")
+            .AppendLine("/sb  回复消息或 /sb @用户名/ID：禁止并删除所有消息")
             .AppendLine("/delmsg  回复消息或 /delmsg @用户名/ID：删除消息")
             .AppendLine($"action 可选：{GetActionHelpTextWithDescription()}")
             .AppendLine("未传 action 时默认 DeleteMessage（删除消息）")

@@ -79,6 +79,7 @@ telegram 群组管理机器人
 > - /blackfile   回复文件消息：添加黑名单文件
 > - /blackforward   回复外部回复消息：添加黑名单转发会话
 > - /ban  回复消息或 /ban @用户名/ID：禁止并删除所有消息
+> - /sb  回复消息或 /sb @用户名/ID：禁止并删除所有消息
 > - /delmsg  回复消息或 /delmsg @用户名/ID：删除消息
 > - action 可选：Ban(禁止) / DeleteMessage(删除消息) / Reply(回复)
 > - 未传 action 时默认 DeleteMessage（删除消息）
