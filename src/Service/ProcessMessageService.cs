@@ -879,9 +879,13 @@ public class ProcessMessageService
             {
                 await SendIdCommandAsync(bot, message, rawText);
             }
-            else if (text.StartsWith("/ban") || text.StartsWith("/sb"))
+            else if (text.StartsWith("/ban"))
             {
                 await ExecuteModerationCommandAsync(bot, message, ActionEnum.Ban, "ban", rawText);
+            }
+            else if (text.StartsWith("/sb"))
+            {
+                await ExecuteModerationCommandAsync(bot, message, ActionEnum.Ban, "sb", rawText);
             }
             else if (text.StartsWith("/delmsg"))
             {
