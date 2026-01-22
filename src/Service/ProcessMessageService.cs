@@ -1067,13 +1067,13 @@ public class ProcessMessageService
         var isUserAdmin = await IsAdministratorAsync(bot, message.Chat.Id, message.From.Id);
         if (!isUserAdmin)
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
         if (!TryGetTargetToken(rawText, command, out var targetToken))
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, $"命令格式：/{command} @用户名 或 /{command} 用户ID。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, $"命令格式：/{command} @用户名 或 /{command} 用户ID。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1082,13 +1082,13 @@ public class ProcessMessageService
             var targetUser = await TryResolveTargetUserAsync(bot, message.Chat.Id, targetToken);
             if (targetUser == null)
             {
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别该用户，请确认 @用户名/ID 是否正确。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别该用户，请确认 @用户名/ID 是否正确。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
                 return;
             }
 
             if (await IsProtectedTargetAsync(bot, message.Chat.Id, targetUser))
             {
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "管理员或机器人不可执行该操作。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "管理员或机器人不可执行该操作。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
                 return;
             }
 
@@ -1099,7 +1099,7 @@ public class ProcessMessageService
         var replyMessage = message.ReplyToMessage;
         if (replyMessage == null)
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "必须回复要处理的消息，或在命令后指定 @用户名/ID。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "必须回复要处理的消息，或在命令后指定 @用户名/ID。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1112,7 +1112,7 @@ public class ProcessMessageService
 
         if (!TryGetTargetToken(rawText, "id", out var targetToken))
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "命令格式：/id @用户名 或 /id 用户ID。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "命令格式：/id @用户名 或 /id 用户ID。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1121,7 +1121,7 @@ public class ProcessMessageService
             targetUser = await TryResolveTargetUserAsync(bot, message.Chat.Id, targetToken);
             if (targetUser == null)
             {
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别该用户，请确认 @用户名/ID 是否正确。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别该用户，请确认 @用户名/ID 是否正确。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
                 return;
             }
         }
@@ -1154,7 +1154,7 @@ public class ProcessMessageService
             .AppendLine($"当前群组名称: {chatTitleText}")
             .ToString();
 
-        await _messageService.SendMessageAsync(bot, message.Chat.Id, messageText, replyParameters: message, isTemp: true,deleteReplyParameters:true);
+        await _messageService.SendMessageAsync(bot, message.Chat.Id, messageText, replyParameters: message, isTemp: true, deleteReplyParameters: true);
     }
 
     private static string GetChatTitle(WTelegram.Types.Chat chat)
@@ -1202,23 +1202,23 @@ public class ProcessMessageService
                 {
                     managerConfig = CreateDefaultManagerConfig(telegramMessages.ChatId, message);
                     await _systemCacheServices.AddManagerConfigAsync(managerConfig);
-                    await _messageService.SendMessageAsync(bot, message.Chat.Id, "本群管理已更新为启用状态噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                    await _messageService.SendMessageAsync(bot, message.Chat.Id, "本群管理已更新为启用状态噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
                 }
                 else
                 {
                     managerConfig.IsManager = true;
                     await _systemCacheServices.UpdateManagerConfigAsync(managerConfig);
-                    await _messageService.SendMessageAsync(bot, message.Chat.Id, "本群管理已更新为启用状态噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                    await _messageService.SendMessageAsync(bot, message.Chat.Id, "本群管理已更新为启用状态噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
                 }
             }
             else
             {
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "请将我设置为管理员并给予删除消息和封禁成员权限后之后再执行此命令噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "请将我设置为管理员并给予删除消息和封禁成员权限后之后再执行此命令噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             }
         }
         else
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
         }
     }
 
@@ -1232,18 +1232,18 @@ public class ProcessMessageService
             {
                 managerConfig = CreateDefaultManagerConfig(telegramMessages.ChatId, message);
                 await _systemCacheServices.AddManagerConfigAsync(managerConfig);
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "本群管理已更新为停止状态噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "本群管理已更新为停止状态噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             }
             else
             {
                 managerConfig.IsManager = false;
                 await _systemCacheServices.UpdateManagerConfigAsync(managerConfig);
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "本群管理已更新为停止状态噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "本群管理已更新为停止状态噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             }
         }
         else
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
         }
     }
 
@@ -1252,13 +1252,13 @@ public class ProcessMessageService
         var isUserAdmin = await IsAdministratorAsync(bot, message.Chat.Id, message.From.Id);
         if (!isUserAdmin)
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
         if (!TryGetTargetToken(rawText, "white", out var targetToken))
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "命令格式：/white @用户名 或 /white 用户ID。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "命令格式：/white @用户名 或 /white 用户ID。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1268,7 +1268,7 @@ public class ProcessMessageService
             targetUser = await TryResolveTargetUserAsync(bot, message.Chat.Id, targetToken);
             if (targetUser == null)
             {
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别该用户，请确认 @用户名/ID 是否正确。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别该用户，请确认 @用户名/ID 是否正确。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
                 return;
             }
         }
@@ -1277,27 +1277,27 @@ public class ProcessMessageService
             var replyMessage = message.ReplyToMessage;
             if (replyMessage == null)
             {
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "必须回复要添加的用户消息，或在命令后指定 @用户名/ID。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "必须回复要添加的用户消息，或在命令后指定 @用户名/ID。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
                 return;
             }
 
             targetUser = replyMessage.From;
             if (targetUser == null)
             {
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别要添加的用户。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别要添加的用户。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
                 return;
             }
         }
         if (await IsProtectedTargetAsync(bot, message.Chat.Id, targetUser))
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "管理员或机器人不可加入黑名单。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "管理员或机器人不可加入黑名单。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
         var whiteUsers = await _systemCacheServices.GetWhiteUserListAsync(telegramMessages.ChatId);
         if (whiteUsers.Any(wu => wu.WhiteUserId == targetUser.Id))
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "该用户已在白名单中。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "该用户已在白名单中。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1320,7 +1320,7 @@ public class ProcessMessageService
         };
 
         await _systemCacheServices.AddWhiteUserAsync(whiteUser);
-        await _messageService.SendMessageAsync(bot, message.Chat.Id, "已添加白名单用户。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+        await _messageService.SendMessageAsync(bot, message.Chat.Id, "已添加白名单用户。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
     }
 
     private async Task AddBlackUserCommandAsync(TelegramMessages telegramMessages, Bot bot, WTelegram.Types.Message message, string rawText)
@@ -1328,13 +1328,13 @@ public class ProcessMessageService
         var isUserAdmin = await IsAdministratorAsync(bot, message.Chat.Id, message.From.Id);
         if (!isUserAdmin)
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
         if (!TryParseActionAndTarget(rawText, "black", out var action, out var targetToken))
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, $"命令格式：/black [action] @用户名 或 /black [action] 用户ID\n可用 action：{GetActionHelpTextWithDescription()}。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, $"命令格式：/black [action] @用户名 或 /black [action] 用户ID\n可用 action：{GetActionHelpTextWithDescription()}。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1344,7 +1344,7 @@ public class ProcessMessageService
             targetUser = await TryResolveTargetUserAsync(bot, message.Chat.Id, targetToken);
             if (targetUser == null)
             {
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别该用户，请确认 @用户名/ID 是否正确。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别该用户，请确认 @用户名/ID 是否正确。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
                 return;
             }
         }
@@ -1353,20 +1353,20 @@ public class ProcessMessageService
             var replyMessage = message.ReplyToMessage;
             if (replyMessage == null)
             {
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "必须回复要添加的用户消息，或在命令后指定 @用户名/ID。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "必须回复要添加的用户消息，或在命令后指定 @用户名/ID。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
                 return;
             }
 
             targetUser = replyMessage.From;
             if (targetUser == null)
             {
-                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别要添加的用户。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别要添加的用户。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
                 return;
             }
         }
         if (await IsProtectedTargetAsync(bot, message.Chat.Id, targetUser))
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "管理员或机器人不可加入黑名单。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "管理员或机器人不可加入黑名单。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1382,13 +1382,13 @@ public class ProcessMessageService
                 await _systemCacheServices.UpdateBlackUserAsync(existingBlackUser);
                 await _messageService.SendMessageAsync(bot, message.Chat.Id,
                     $"已更新黑名单用户动作为 {action}（{GetActionDescription(action)}）。",
-                    replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                    replyParameters: message, isTemp: true, deleteReplyParameters: true);
             }
             else
             {
                 await _messageService.SendMessageAsync(bot, message.Chat.Id,
                     $"该用户已在黑名单中，动作为 {action}（{GetActionDescription(action)}）。",
-                    replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                    replyParameters: message, isTemp: true, deleteReplyParameters: true);
             }
             return;
         }
@@ -1415,7 +1415,7 @@ public class ProcessMessageService
         await _systemCacheServices.AddBlackUserAsync(blackUser);
         await _messageService.SendMessageAsync(bot, message.Chat.Id,
             $"已添加黑名单用户，动作为 {action}（{GetActionDescription(action)}）。",
-            replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            replyParameters: message, isTemp: true, deleteReplyParameters: true);
     }
 
     private async Task AddBlackFileCommandAsync(TelegramMessages telegramMessages, Bot bot, WTelegram.Types.Message message, string rawText)
@@ -1423,32 +1423,32 @@ public class ProcessMessageService
         var isUserAdmin = await IsAdministratorAsync(bot, message.Chat.Id, message.From.Id);
         if (!isUserAdmin)
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
         var replyMessage = message.ReplyToMessage;
         if (replyMessage == null)
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "必须回复要添加的文件消息。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "必须回复要添加的文件消息。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
         if (replyMessage.From != null && await IsProtectedTargetAsync(bot, message.Chat.Id, replyMessage.From))
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "管理员或机器人发送的消息不可加入黑名单文件。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "管理员或机器人发送的消息不可加入黑名单文件。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
         if (!TryParseAction(rawText, "blackfile", out var action))
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, $"命令格式：/blackfile [action]\n可用 action：{GetActionHelpTextWithDescription()}。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, $"命令格式：/blackfile [action]\n可用 action：{GetActionHelpTextWithDescription()}。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
         var fileUniqueIds = GetFileUniqueIds(replyMessage, out var fileType);
         if (fileUniqueIds.Count == 0)
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "该消息不是文件类型，无法加入黑名单。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "该消息不是文件类型，无法加入黑名单。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1495,7 +1495,7 @@ public class ProcessMessageService
         }
 
         var resultText = $"黑名单文件：新增 {added}，更新 {updated}，已存在 {existed}，动作为 {action}（{GetActionDescription(action)}）。";
-        await _messageService.SendMessageAsync(bot, message.Chat.Id, resultText, replyParameters: message, isTemp: true,deleteReplyParameters:true);
+        await _messageService.SendMessageAsync(bot, message.Chat.Id, resultText, replyParameters: message, isTemp: true, deleteReplyParameters: true);
     }
 
     private async Task AddBlackForwardChatCommandAsync(TelegramMessages telegramMessages, Bot bot, WTelegram.Types.Message message, string rawText)
@@ -1503,38 +1503,38 @@ public class ProcessMessageService
         var isUserAdmin = await IsAdministratorAsync(bot, message.Chat.Id, message.From.Id);
         if (!isUserAdmin)
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "只有管理员才能使用此命令噢。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
         var replyMessage = message.ReplyToMessage;
         if (replyMessage == null)
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "必须回复要添加的转发消息。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "必须回复要添加的转发消息。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
         if (replyMessage.From != null && await IsProtectedTargetAsync(bot, message.Chat.Id, replyMessage.From))
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "管理员或机器人发送的消息不可加入黑名单转发会话。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "管理员或机器人发送的消息不可加入黑名单转发会话。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
         if (!TryParseAction(rawText, "blackforward", out var action))
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, $"命令格式：/blackforward [action]\n可用 action：{GetActionHelpTextWithDescription()}。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, $"命令格式：/blackforward [action]\n可用 action：{GetActionHelpTextWithDescription()}。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
         if (replyMessage.ExternalReply == null)
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "该消息不是外部回复消息，无法加入黑名单转发会话。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "该消息不是外部回复消息，无法加入黑名单转发会话。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
         var forwardChat = replyMessage.ExternalReply.Chat;
         if (forwardChat == null)
         {
-            await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别转发会话信息。", replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, message.Chat.Id, "无法识别转发会话信息。", replyParameters: message, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1548,13 +1548,13 @@ public class ProcessMessageService
                 await _systemCacheServices.UpdateBlackForwardChatAsync(existingForwardChat);
                 await _messageService.SendMessageAsync(bot, message.Chat.Id,
                     $"已更新黑名单转发会话动作为 {action}（{GetActionDescription(action)}）。",
-                    replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                    replyParameters: message, isTemp: true, deleteReplyParameters: true);
             }
             else
             {
                 await _messageService.SendMessageAsync(bot, message.Chat.Id,
                     $"该转发会话已在黑名单中，动作为 {action}（{GetActionDescription(action)}）。",
-                    replyParameters: message, isTemp: true,deleteReplyParameters:true);
+                    replyParameters: message, isTemp: true, deleteReplyParameters: true);
             }
             return;
         }
@@ -1580,7 +1580,7 @@ public class ProcessMessageService
         await _systemCacheServices.AddBlackForwardChatAsync(blackForwardChat);
         await _messageService.SendMessageAsync(bot, message.Chat.Id,
             $"已添加黑名单转发会话，动作为 {action}（{GetActionDescription(action)}）。",
-            replyParameters: message, isTemp: true,deleteReplyParameters:true);
+            replyParameters: message, isTemp: true, deleteReplyParameters: true);
     }
 
     public async Task SendInfoCommandAsync(Bot bot, WTelegram.Types.Message msg, bool isTemp = false)
@@ -1655,11 +1655,8 @@ public class ProcessMessageService
             .AppendLine("/black <action>  回复用户消息或 /black <action> @用户名/ID：添加黑名单用户")
             .AppendLine("/blackfile <action>  回复文件消息：添加黑名单文件")
             .AppendLine("/blackforward <action>  回复外部回复消息：添加黑名单转发会话")
-            .AppendLine("/ban  回复消息或 /ban @用户名/ID：禁止")
-            .AppendLine("/ban1  回复消息或 /ban1 @用户名/ID：禁止并删除消息")
-            .AppendLine("/ban2  回复消息或 /ban2 @用户名/ID：禁止并删除所有消息")
+            .AppendLine("/ban  回复消息或 /ban @用户名/ID：禁止并删除所有消息")
             .AppendLine("/delmsg  回复消息或 /delmsg @用户名/ID：删除消息")
-            .AppendLine("/delallmsgs  回复消息或 /delallmsgs @用户名/ID：删除所有消息")
             .AppendLine($"action 可选：{GetActionHelpTextWithDescription()}")
             .AppendLine("未传 action 时默认 DeleteMessage（删除消息）")
             .AppendLine()
@@ -1677,7 +1674,7 @@ public class ProcessMessageService
         var isUserAdmin = await IsAdministratorAsync(bot, msg.Chat.Id, msg.From.Id);
         if (!isUserAdmin)
         {
-            await _messageService.SendMessageAsync(bot, msg.Chat.Id, "只有管理员才能修改配置噢。", replyParameters: msg, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, msg.Chat.Id, "只有管理员才能修改配置噢。", replyParameters: msg, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1685,7 +1682,7 @@ public class ProcessMessageService
         var match = Regex.Match(text, @"^/config(@\w+)?\s*(?<json>[\s\S]*)$", RegexOptions.IgnoreCase);
         if (!match.Success)
         {
-            await _messageService.SendMessageAsync(bot, msg.Chat.Id, "命令格式错误，请使用 /config 后跟 JSON。", replyParameters: msg, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, msg.Chat.Id, "命令格式错误，请使用 /config 后跟 JSON。", replyParameters: msg, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1702,7 +1699,7 @@ public class ProcessMessageService
             var token = JsonConvert.DeserializeObject<JToken>(json);
             if (token is not JObject obj)
             {
-                await _messageService.SendMessageAsync(bot, msg.Chat.Id, "配置 JSON 必须是对象格式。", replyParameters: msg, isTemp: true,deleteReplyParameters:true    );
+                await _messageService.SendMessageAsync(bot, msg.Chat.Id, "配置 JSON 必须是对象格式。", replyParameters: msg, isTemp: true, deleteReplyParameters: true);
                 return;
             }
             jsonObject = obj;
@@ -1710,7 +1707,7 @@ public class ProcessMessageService
         }
         catch (Exception ex)
         {
-            await _messageService.SendMessageAsync(bot, msg.Chat.Id, $"配置 JSON 解析失败：{ex.Message}", replyParameters: msg, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, msg.Chat.Id, $"配置 JSON 解析失败：{ex.Message}", replyParameters: msg, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1721,7 +1718,7 @@ public class ProcessMessageService
 
         if (!ApplyManagerConfigChanges(managerConfig, jsonObject))
         {
-            await _messageService.SendMessageAsync(bot, msg.Chat.Id, "未检测到可更新的配置字段。", replyParameters: msg, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, msg.Chat.Id, "未检测到可更新的配置字段。", replyParameters: msg, isTemp: true, deleteReplyParameters: true);
             return;
         }
 
@@ -1734,11 +1731,11 @@ public class ProcessMessageService
 
         if (saved)
         {
-            await _messageService.SendMessageAsync(bot, msg.Chat.Id, "配置已更新。", replyParameters: msg, isTemp: isTemp,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, msg.Chat.Id, "配置已更新。", replyParameters: msg, isTemp: isTemp, deleteReplyParameters: true);
         }
         else
         {
-            await _messageService.SendMessageAsync(bot, msg.Chat.Id, "配置保存失败，请稍后重试。", replyParameters: msg, isTemp: true,deleteReplyParameters:true);
+            await _messageService.SendMessageAsync(bot, msg.Chat.Id, "配置保存失败，请稍后重试。", replyParameters: msg, isTemp: true, deleteReplyParameters: true);
         }
     }
 
